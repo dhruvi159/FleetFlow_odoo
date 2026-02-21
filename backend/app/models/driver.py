@@ -1,7 +1,7 @@
 from sqlalchemy import Column, Integer, String, Date, Float
 from sqlalchemy.orm import relationship
-from app.db.database import Base
-from app.db.base import Base
+from app.db.base_class import Base
+
 
 
 class Driver(Base):

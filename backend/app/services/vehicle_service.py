@@ -24,3 +24,26 @@ async def create_vehicle(db: AsyncSession, vehicle: VehicleCreate):
 async def get_all_vehicles(db: AsyncSession):
     result = await db.execute(select(Vehicle))
     return result.scalars().all()
+
+async def get_vehicle(db: AsyncSession, vehicle_id: int):
+    result = await db.execute(select(Vehicle).where(Vehicle.id == vehicle_id))
+    return result.scalars().first()
+
+async def update_vehicle(db: AsyncSession, vehicle_id: int, vehicle_data: dict):
+    result = await db.execute(select(Vehicle).where(Vehicle.id == vehicle_id))
+    db_vehicle = result.scalars().first()
+    if db_vehicle:
+        for key, value in vehicle_data.items():
+            setattr(db_vehicle, key, value)
+        await db.commit()
+        await db.refresh(db_vehicle)
+    return db_vehicle
+
+async def delete_vehicle(db: AsyncSession, vehicle_id: int):
+    result = await db.execute(select(Vehicle).where(Vehicle.id == vehicle_id))
+    db_vehicle = result.scalars().first()
+    if db_vehicle:
+        await db.delete(db_vehicle)
+        await db.commit()
+        return True
+    return False

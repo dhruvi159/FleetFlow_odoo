@@ -1,14 +1,23 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Depends
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy import select
 
-from app.db.session import engine
-from app.db.database import Base
+from app.db.session import engine, async_engine, AsyncSessionLocal
 from app.db.base import Base
 
-Base.metadata.create_all(bind=engine)
-print(Base.metadata.tables.keys())
+async def get_db():
+    async with AsyncSessionLocal() as session:
+        yield session
+
+
 # IMPORTANT: import models so SQLAlchemy sees tables
 from app.models import *
+
+# Create tables synchronously at startup if needed, or rely on the async startup
+# Base.metadata.create_all(bind=engine)
+# print(Base.metadata.tables.keys())
+
 
 from app.api.routes import auth, vehicles, drivers, trips, maintenance
 
@@ -23,9 +32,17 @@ app = FastAPI(
 # ---------- DATABASE STARTUP ----------
 @app.on_event("startup")
 async def on_startup():
-    async with engine.begin() as conn:
+    async with async_engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
+    
+    # Initialize admin user
+    from app.services.user_service import init_admin
+    async with AsyncSessionLocal() as session:
+        await init_admin(session)
+        
     print("DATABASE CONNECTED & TABLES CREATED 🚀")
+
+
 
 
 # ---------- CORS ----------
@@ -38,7 +55,32 @@ app.add_middleware(
 )
 
 
+# ---------- STATS ----------
+@app.get("/stats")
+async def get_stats(db: AsyncSession = Depends(get_db)):
+    from sqlalchemy import func
+    from app.models.vehicle import Vehicle
+    from app.models.driver import Driver
+    from app.models.trip import Trip
+    from app.models.maintenance import MaintenanceLog
+
+    
+    vehicle_count = await db.execute(select(func.count(Vehicle.id)))
+    driver_count = await db.execute(select(func.count(Driver.id)))
+    trip_count = await db.execute(select(func.count(Trip.id)))
+    maintenance_count = await db.execute(select(func.count(MaintenanceLog.id)))
+    
+    return {
+        "vehicles": vehicle_count.scalar(),
+        "drivers": driver_count.scalar(),
+        "trips": trip_count.scalar(),
+        "maintenance": maintenance_count.scalar()
+    }
+
+
+
 # ---------- HEALTH CHECK ----------
+
 @app.get("/")
 async def root():
     return {"message": "FleetFlow API is running 🚚"}

@@ -12,7 +12,7 @@ if not DATABASE_URL:
     raise ValueError("DATABASE_URL is not set")
 
 print("DATABASE_URL:", DATABASE_URL)
-
+    
 engine = create_engine(DATABASE_URL)
 
 SessionLocal = sessionmaker(
