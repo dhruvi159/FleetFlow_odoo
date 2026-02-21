@@ -39,7 +39,12 @@ export default function Dashboard() {
     ];
 
     return (
-        <div className="space-y-8 animate-fade-in">
+        <div className="space-y-8 animate-fade-in relative">
+
+            <div className="absolute top-0 right-0 -mr-20 -mt-20 opacity-[0.015] pointer-events-none">
+                <Activity size={400} />
+            </div>
+
             <div>
                 <h2 className="text-3xl font-bold tracking-tight text-foreground">Overview</h2>
                 <p className="text-muted-foreground mt-1">Live status of your fleet operations.</p>

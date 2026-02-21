@@ -6,7 +6,13 @@ import Vehicles from "./pages/Vehicles";
 import Drivers from "./pages/Drivers";
 import Trips from "./pages/Trips";
 import Maintenance from "./pages/Maintenance";
+import FuelLogs from "./pages/FuelLogs";
+import DriverSafety from "./pages/DriverSafety";
+import Analytics from "./pages/Analytics";
 import AuthPage from "./pages/AuthPage";
+
+
+
 
 
 
@@ -96,7 +102,26 @@ export default function App() {
             </ProtectedRoute>
           } />
 
-          <Route path="fuel" element={<div className="p-8"><h2 className="text-2xl font-bold text-foreground">Fuel Logs Module</h2><p className="text-muted-foreground mt-2 font-medium">Coming soon...</p></div>} />
+          <Route path="safety" element={
+            <ProtectedRoute allowedRoles={["admin", "manager"]}>
+              <DriverSafety />
+            </ProtectedRoute>
+          } />
+
+
+          <Route path="fuel" element={
+            <ProtectedRoute allowedRoles={["admin", "manager", "staff"]}>
+              <FuelLogs />
+            </ProtectedRoute>
+          } />
+
+          <Route path="analytics" element={
+            <ProtectedRoute allowedRoles={["admin"]}>
+              <Analytics />
+            </ProtectedRoute>
+          } />
+
+
         </Route>
 
         <Route path="*" element={<Navigate to="/" />} />

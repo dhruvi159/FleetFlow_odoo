@@ -2,11 +2,7 @@ import { useEffect, useState } from "react";
 import api from "../lib/api";
 import {
     Plus,
-    MapPin,
     Navigation,
-    CheckCircle2,
-    XCircle,
-    Clock,
     Truck,
     Users,
     Weight,
@@ -16,6 +12,7 @@ import {
     Search,
     X
 } from "lucide-react";
+
 import { cn, formatDate } from "../lib/utils";
 
 interface Trip {
@@ -116,6 +113,11 @@ export default function Trips() {
 
     return (
         <div className="space-y-6 animate-fade-in relative">
+
+            <div className="absolute top-0 right-0 -mr-20 -mt-20 opacity-[0.015] pointer-events-none">
+                <Navigation size={400} />
+            </div>
+
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                     <h2 className="text-3xl font-bold tracking-tight text-foreground">Logistics Dispatch</h2>

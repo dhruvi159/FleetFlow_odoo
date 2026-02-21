@@ -19,7 +19,8 @@ from app.models import *
 # print(Base.metadata.tables.keys())
 
 
-from app.api.routes import auth, vehicles, drivers, trips, maintenance
+from app.api.routes import auth, vehicles, drivers, trips, maintenance, fuel, analytics
+
 
 
 app = FastAPI(
@@ -92,3 +93,6 @@ app.include_router(vehicles.router, prefix="/vehicles", tags=["Vehicles"])
 app.include_router(drivers.router, prefix="/drivers", tags=["Drivers"])
 app.include_router(trips.router, prefix="/trips", tags=["Trips"])
 app.include_router(maintenance.router, prefix="/maintenance", tags=["Maintenance"])
+app.include_router(fuel.router, prefix="/fuel", tags=["Fuel"])
+app.include_router(analytics.router)
+

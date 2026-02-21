@@ -7,10 +7,14 @@ import {
     MapPin,
     Wrench,
     Fuel,
+    Shield,
     LogOut,
+
     ChevronRight,
-    Package
+    Package,
+    BarChart3
 } from "lucide-react";
+
 import { cn } from "../lib/utils";
 
 const menuItems = [
@@ -20,7 +24,11 @@ const menuItems = [
     { icon: MapPin, label: "Trips", path: "/trips", roles: ["admin", "manager", "staff", "driver"] },
     { icon: Wrench, label: "Maintenance", path: "/maintenance", roles: ["admin", "manager"] },
     { icon: Fuel, label: "Fuel Logs", path: "/fuel", roles: ["admin", "manager", "staff"] },
+    { icon: Shield, label: "Safety & Compliance", path: "/safety", roles: ["admin", "manager"] },
+    { icon: BarChart3, label: "Analytics & Reports", path: "/analytics", roles: ["admin"] },
 ];
+
+
 
 export default function Sidebar() {
     const token = localStorage.getItem("token");

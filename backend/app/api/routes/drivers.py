@@ -38,3 +38,16 @@ async def remove_driver(driver_id: int, db: AsyncSession = Depends(get_db)):
     if not success:
         raise HTTPException(status_code=404, detail="Driver not found")
     return {"message": "Driver deleted successfully"}
+
+@router.patch("/{driver_id}/status", response_model=DriverResponse)
+async def update_status(driver_id: int, status: str, db: AsyncSession = Depends(get_db)):
+    updated = await update_driver(db, driver_id, {"status": status})
+    if not updated:
+        raise HTTPException(status_code=404, detail="Driver not found")
+    return updated
+
+@router.get("/{driver_id}/performance")
+async def read_performance(driver_id: int, db: AsyncSession = Depends(get_db)):
+    from app.services.driver_service import get_driver_performance
+    return await get_driver_performance(db, driver_id)
+

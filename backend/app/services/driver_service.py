@@ -41,3 +41,25 @@ async def delete_driver(db: AsyncSession, driver_id: int):
         await db.commit()
         return True
     return False
+
+async def get_driver_performance(db: AsyncSession, driver_id: int):
+    from app.models.trip import Trip
+    from sqlalchemy import func
+    
+    # 1. Get total trips
+    total_res = await db.execute(select(func.count(Trip.id)).where(Trip.driver_id == driver_id))
+    total_trips = total_res.scalar() or 0
+    
+    # 2. Get completed trips
+    comp_res = await db.execute(select(func.count(Trip.id)).where(Trip.driver_id == driver_id, Trip.status == 'completed'))
+    completed_trips = comp_res.scalar() or 0
+    
+    completion_rate = (completed_trips / total_trips * 100) if total_trips > 0 else 0
+    
+    return {
+        "driver_id": driver_id,
+        "total_trips": total_trips,
+        "completed_trips": completed_trips,
+        "completion_rate": round(completion_rate, 2)
+    }
+

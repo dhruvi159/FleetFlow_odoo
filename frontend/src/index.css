@@ -115,18 +115,20 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground overflow-x-hidden antialiased;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
 }
 
+
 .glass {
-  @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-xl;
+  @apply bg-white/40 backdrop-blur-xl border border-white/30 shadow-sm;
 }
 
 .dark .glass {
-  @apply bg-black/40 backdrop-blur-md border border-white/10 shadow-xl;
+  @apply bg-black/20 backdrop-blur-xl border border-white/5 shadow-sm;
 }
+
 
 .sidebar-item-active {
   @apply bg-primary/10 text-primary border-r-4 border-primary;

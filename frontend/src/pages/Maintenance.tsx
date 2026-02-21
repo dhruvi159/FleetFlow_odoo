@@ -4,7 +4,6 @@ import {
     Wrench,
     Plus,
     Search,
-    Filter,
     CheckCircle2,
     Clock,
     Truck,
@@ -14,7 +13,8 @@ import {
     ClipboardList
 } from "lucide-react";
 
-import { cn, formatDate } from "../lib/utils";
+import { cn } from "../lib/utils";
+
 
 interface MaintenanceLog {
     id: number;
@@ -90,6 +90,11 @@ export default function Maintenance() {
 
     return (
         <div className="space-y-6 animate-fade-in relative">
+
+            <div className="absolute top-0 right-0 -mr-20 -mt-20 opacity-[0.015] pointer-events-none">
+                <Wrench size={400} />
+            </div>
+
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                     <h2 className="text-3xl font-bold tracking-tight text-foreground text-foreground">Maintenance & Service</h2>

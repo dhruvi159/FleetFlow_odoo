@@ -26,8 +26,19 @@ async def create_trip(db: AsyncSession, trip_in: TripCreate):
         
     d_result = await db.execute(select(Driver).where(Driver.id == trip_in.driver_id))
     driver = d_result.scalars().first()
-    if not driver or driver.status != "available":
+    if not driver:
+        raise HTTPException(status_code=404, detail="Driver not found")
+        
+    if driver.status != "available":
         raise HTTPException(status_code=400, detail="Driver is not available")
+        
+    # Compliance: License expiry tracking
+    if driver.license_expiry < datetime.now().date():
+        raise HTTPException(
+            status_code=400, 
+            detail=f"Compliance Error: Driver license expired on {driver.license_expiry}. Assignment blocked."
+        )
+
 
     # 3. Create trip
     new_trip = Trip(
