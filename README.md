@@ -39,7 +39,7 @@ FleetFlow is a high-performance, centralized digital hub designed to replace man
 
 ---
 
-## 👨‍💻 Engineering Highlights (For Recruiters)
+## 👨‍💻 Engineering Highlights 
 
 *   **Scalable Architecture**: Implemented using a **Service-Repository** pattern, ensuring high maintainability and separation of concerns.
 *   **Async-First Backend**: Leverages Python's `async/await` throughout the data layer for high-concurrency dispatching environments.
